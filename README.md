@@ -58,9 +58,22 @@ corresponding Author."
 
 ```python
 import numpy as np
-np.random.seed(42)
-user_feedback = np.round(np.random.uniform(0.5, 1.0, 50), 3)        # HW1 ... HW50
-adjusted = (usability_score + user_feedback) / 2                    # Table 10, last column
+
+# Table 10, column "Usability score", HW1-HW50 (the tool's output, Table 6; not random)
+usability_score = np.array([
+    0.7152, 0.7953, 0.8498, 0.8336, 0.858, 0.6103, 0.657, 0.8764, 0.9244, 0.8185,   # HW1-HW10
+    0.7003, 0.9051, 0.895, 0.846, 0.611, 0.649, 0.6184, 0.8742, 0.5946, 0.8234,     # HW11-HW20
+    0.9182, 0.8286, 0.8731, 0.7801, 0.8614, 0.8535, 0.8322, 0.7646, 0.8348, 0.6198,  # HW21-HW30
+    0.7897, 0.7034, 0.75, 0.6762, 0.8856, 0.7207, 0.7656, 0.8615, 0.4444, 0.7047,   # HW31-HW40
+    0.8175, 0.5771, 0.6045, 0.788, 0.7913, 0.8764, 0.5914, 0.6865, 0.6232, 0.8626,  # HW41-HW50
+])
+
+np.random.seed(42)                                                  # seed once
+user_feedback = np.round(np.random.uniform(0.5, 1.0, 50), 3)       # Table 10 "User feedback", HW1-HW50
+adjusted = (usability_score + user_feedback) / 2                    # Table 10 "Adjusted usability score"
+
+print(user_feedback)
+print(adjusted)
 ```
 
 - **User feedback: 50 of 50 values reproduced** at the printed 3 decimals. The values are
